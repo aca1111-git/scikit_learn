@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Iris 예측</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 32px; }
+    input { width: 220px; padding: 8px; margin: 6px 0; }
+    button { padding: 10px 14px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Iris 품종 예측</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <div><label>sepal_length <input name="sepal_length" step="0.1" required></label></div>
+    <div><label>sepal_width <input name="sepal_width" step="0.1" required></label></div>
+    <div><label>petal_length <input name="petal_length" step="0.1" required></label></div>
+    <div><label>petal_width <input name="petal_width" step="0.1" required></label></div>
+    <button type="submit">예측하기</button>
+  </form>
+
+  {% if result %}
+    <div class="card">
+      <div><b>예측 결과:</b> {{ result.class_name }} ({{ result.prediction }})</div>
+    </div>
+  {% endif %}
+</body>
+</html>
